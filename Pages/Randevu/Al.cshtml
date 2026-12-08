@@ -1,0 +1,107 @@
+@page "{id:int}"
+@model RandevuSistemi.Pages.Randevu.AlModel
+@{
+    ViewData["Title"] = "Randevu Al";
+    ViewData["Gomulu"] = Model.GomuluAktif;
+    var bugun = DateOnly.FromDateTime(DateTime.Now).ToString("yyyy-MM-dd");
+}
+
+<h1>@Model.Klinik?.Ad</h1>
+
+@if (!string.IsNullOrEmpty(Model.Klinik?.Aciklama) || !string.IsNullOrEmpty(Model.Klinik?.Adres) || !string.IsNullOrEmpty(Model.Klinik?.Telefon))
+{
+    <div class="klinik-bilgi">
+        @if (!string.IsNullOrEmpty(Model.Klinik?.Aciklama))
+        {
+            <p>@Model.Klinik.Aciklama</p>
+        }
+        <p class="klinik-iletisim">
+            @if (!string.IsNullOrEmpty(Model.Klinik?.Adres))
+            {
+                <span>📍 @Model.Klinik.Adres</span>
+            }
+            @if (!string.IsNullOrEmpty(Model.Klinik?.Telefon))
+            {
+                <span>📞 @Model.Klinik.Telefon</span>
+            }
+        </p>
+    </div>
+}
+
+<p>Randevu almak için aşağıdan hizmet ve tarih seç.</p>
+
+@if (Model.Basarili)
+{
+    <p class="bildirim-basari">Randevun alındı! Klinik seninle iletişime geçecek. ✅</p>
+}
+
+@if (!string.IsNullOrEmpty(Model.Hata))
+{
+    <p class="form-hata-kutu">@Model.Hata</p>
+}
+
+<form method="get" class="form-basic form-satir">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <input type="hidden" name="gomulu" value="@(Model.GomuluAktif ? "true" : "")" />
+    <label>
+        Hizmet
+        <select name="hizmetId">
+            <option value="">Seç...</option>
+            @foreach (var h in Model.Hizmetler)
+            {
+                <option value="@h.Id" selected="@(Model.HizmetId == h.Id)">@h.Ad (@h.SureDk dk)</option>
+            }
+        </select>
+    </label>
+
+    <label>
+        Tarih
+        <input type="date" name="tarih" value="@(Model.Tarih ?? bugun)" min="@bugun" />
+    </label>
+
+    <button type="submit" class="btn-ikincil">Uygun Saatleri Göster</button>
+</form>
+
+@if (Model.HizmetId.HasValue && !string.IsNullOrEmpty(Model.Tarih))
+{
+    @if (Model.MusaitSaatler.Count == 0)
+    {
+        <p>Bu tarihte uygun saat kalmadı, başka bir tarih dene.</p>
+    }
+    else
+    {
+        <form method="post" class="form-basic">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Girdi.HizmetId" value="@Model.HizmetId" />
+            <input type="hidden" asp-for="Girdi.Tarih" value="@Model.Tarih" />
+            <input type="hidden" name="gomulu" value="@(Model.GomuluAktif ? "true" : "")" />
+
+            <div asp-validation-summary="ModelOnly" class="form-hata"></div>
+
+            <fieldset class="saat-secim">
+                <legend>Saat seç</legend>
+                @foreach (var saat in Model.MusaitSaatler)
+                {
+                    <label class="saat-kutu">
+                        <input type="radio" name="Girdi.SeciliSaat" value="@saat" />
+                        @saat
+                    </label>
+                }
+            </fieldset>
+
+            <label>
+                Ad Soyad
+                <input asp-for="Girdi.HastaAdSoyad" />
+                <span asp-validation-for="Girdi.HastaAdSoyad" class="alan-hata"></span>
+            </label>
+
+            <label>
+                Telefon
+                <input asp-for="Girdi.HastaTelefon" />
+                <span asp-validation-for="Girdi.HastaTelefon" class="alan-hata"></span>
+            </label>
+
+            <button type="submit" class="btn-birincil">Randevu Al</button>
+        </form>
+    }
+}

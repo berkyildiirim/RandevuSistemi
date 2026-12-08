@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Randevu Sistemi</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+@{
+    var gomulu = ViewData["Gomulu"] as bool? ?? false;
+}
+<body class="@(gomulu ? "govde-gomulu" : "")">
+    @if (!gomulu)
+    {
+        <header class="site-header">
+            <div class="wrap site-nav">
+                <a asp-page="/Index" class="site-logo">Randevu Sistemi</a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <nav class="site-nav-sag">
+                        <span class="site-nav-isim">@User.Identity!.Name</span>
+                        <a asp-page="/Klinik/Panel">Panelim</a>
+                        <a asp-page="/Klinik/CikisYap">Çıkış Yap</a>
+                    </nav>
+                }
+                else
+                {
+                    <nav class="site-nav-sag">
+                        <a asp-page="/Klinik/Giris">Giriş Yap</a>
+                        <a asp-page="/Klinik/Kayit" class="site-nav-cta">Ücretsiz Başla</a>
+                    </nav>
+                }
+            </div>
+        </header>
+    }
+    <main class="wrap @(gomulu ? "wrap-gomulu" : "")">
+        @RenderBody()
+    </main>
+</body>
+</html>

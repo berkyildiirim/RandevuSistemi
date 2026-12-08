@@ -1,0 +1,111 @@
+@page
+@model RandevuSistemi.Pages.Klinik.RandevularModel
+@{
+    ViewData["Title"] = "Randevular";
+}
+
+<h1>Randevular</h1>
+<p><a asp-page="Panel">← Panele dön</a></p>
+
+<form method="get" class="form-basic form-satir form-filtre">
+    <label>
+        Başlangıç tarihi
+        <input type="date" name="Baslangic" value="@Model.Baslangic" />
+    </label>
+    <label>
+        Bitiş tarihi
+        <input type="date" name="Bitis" value="@Model.Bitis" />
+    </label>
+    <label>
+        Hizmet
+        <select name="HizmetId">
+            <option value="">Tümü</option>
+            @foreach (var h in Model.Hizmetler)
+            {
+                <option value="@h.Id" selected="@(Model.HizmetId == h.Id)">@h.Ad</option>
+            }
+        </select>
+    </label>
+    <label>
+        Ad soyad / telefon ara
+        <input type="text" name="Arama" value="@Model.Arama" placeholder="örn. Ahmet ya da 0532..." />
+    </label>
+    <button type="submit" class="btn-ikincil">Filtrele</button>
+    <a asp-page="Randevular" class="btn-link">Temizle</a>
+</form>
+
+<p>
+    <a asp-page="Randevular" asp-page-handler="DisaAktar"
+       asp-route-Baslangic="@Model.Baslangic" asp-route-Bitis="@Model.Bitis"
+       asp-route-HizmetId="@Model.HizmetId" asp-route-Arama="@Model.Arama"
+       class="btn-ikincil">⬇ CSV olarak indir</a>
+</p>
+
+@if (Model.Randevular.Count == 0)
+{
+    <p>
+        @if (string.IsNullOrEmpty(Model.Baslangic) && string.IsNullOrEmpty(Model.Bitis) && Model.HizmetId == null && string.IsNullOrEmpty(Model.Arama))
+        {
+            <text>Henüz hiç randevu yok.</text>
+        }
+        else
+        {
+            <text>Bu filtreye uyan randevu bulunamadı.</text>
+        }
+    </p>
+}
+else
+{
+    <table class="tablo-basit">
+        <thead>
+            <tr>
+                <th>Tarih</th>
+                <th>Saat</th>
+                <th>Hizmet</th>
+                <th>Hasta</th>
+                <th>Telefon</th>
+                <th>Durum</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.Randevular)
+            {
+                <tr class="@(r.Durum == RandevuSistemi.Models.RandevuDurumu.Iptal ? "satir-iptal" : "") @(r.Durum == RandevuSistemi.Models.RandevuDurumu.Tamamlandi ? "satir-tamamlandi" : "")">
+                    <td>@r.Tarih.ToString("dd.MM.yyyy")</td>
+                    <td>@r.BaslangicSaati.ToString(@"hh\:mm") – @r.BitisSaati.ToString(@"hh\:mm")</td>
+                    <td>@r.Hizmet?.Ad</td>
+                    <td>@r.HastaAdSoyad</td>
+                    <td>@r.HastaTelefon</td>
+                    <td>
+                        @switch (r.Durum)
+                        {
+                            case RandevuSistemi.Models.RandevuDurumu.Onayli:
+                                <span class="durum-rozet durum-onayli">Onaylı</span>
+                                break;
+                            case RandevuSistemi.Models.RandevuDurumu.Tamamlandi:
+                                <span class="durum-rozet durum-tamamlandi">Tamamlandı</span>
+                                break;
+                            default:
+                                <span class="durum-rozet durum-iptal">İptal</span>
+                                break;
+                        }
+                    </td>
+                    <td>
+                        @if (r.Durum == RandevuSistemi.Models.RandevuDurumu.Onayli)
+                        {
+                            <div class="tablo-aksiyonlar">
+                                <form method="post" asp-page-handler="Tamamla" asp-route-id="@r.Id">
+                                    <button type="submit" class="btn-basari">Tamamlandı</button>
+                                </form>
+                                <form method="post" asp-page-handler="Iptal" asp-route-id="@r.Id">
+                                    <button type="submit" class="btn-tehlike">İptal Et</button>
+                                </form>
+                            </div>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

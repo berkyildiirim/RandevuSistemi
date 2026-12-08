@@ -1,0 +1,73 @@
+@page
+@model RandevuSistemi.Pages.Klinik.CalismaSaatleriModel
+@{
+    ViewData["Title"] = "Çalışma Saatleri";
+}
+
+<h1>Çalışma Saatleri</h1>
+<p><a asp-page="Panel">← Panele dön</a></p>
+
+@{
+    var acikGunler = Model.Gunler.Where(g => g.Acik).ToList();
+}
+<h2 class="alt-baslik">Şu anki durum</h2>
+@if (acikGunler.Count == 0)
+{
+    <p>Henüz hiçbir gün açık olarak işaretlenmedi.</p>
+}
+else
+{
+    <table class="tablo-basit">
+        <thead>
+            <tr><th>Gün</th><th>Saat</th><th>Mola</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var g in acikGunler)
+            {
+                <tr>
+                    <td>@g.GunAdi</td>
+                    <td>@g.Baslangic – @g.Bitis</td>
+                    <td>@(!string.IsNullOrEmpty(g.MolaBaslangic) ? $"{g.MolaBaslangic} – {g.MolaBitis}" : "-")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h2 class="alt-baslik">Düzenle</h2>
+<p>Mola (örn. öğle arası) istemiyorsan o günün mola kutularını boş bırak.</p>
+<form method="post" class="form-basic">
+    <div asp-validation-summary="ModelOnly" class="form-hata"></div>
+
+    <table class="tablo-basit">
+        <thead>
+            <tr>
+                <th>Gün</th>
+                <th>Açık mı</th>
+                <th>Başlangıç</th>
+                <th>Bitiş</th>
+                <th>Mola başlangıç</th>
+                <th>Mola bitiş</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (var i = 0; i < Model.Gunler.Count; i++)
+            {
+                <tr>
+                    <td>
+                        @Model.Gunler[i].GunAdi
+                        <input type="hidden" asp-for="Gunler[i].Gun" />
+                        <input type="hidden" asp-for="Gunler[i].GunAdi" />
+                    </td>
+                    <td><input type="checkbox" asp-for="Gunler[i].Acik" /></td>
+                    <td><input type="time" asp-for="Gunler[i].Baslangic" /></td>
+                    <td><input type="time" asp-for="Gunler[i].Bitis" /></td>
+                    <td><input type="time" asp-for="Gunler[i].MolaBaslangic" /></td>
+                    <td><input type="time" asp-for="Gunler[i].MolaBitis" /></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <button type="submit" class="btn-birincil">Kaydet</button>
+</form>

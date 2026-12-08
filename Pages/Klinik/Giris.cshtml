@@ -1,0 +1,30 @@
+@page
+@model RandevuSistemi.Pages.Klinik.GirisModel
+@{
+    ViewData["Title"] = "Klinik Girişi";
+}
+
+<div class="auth-sayfa">
+<div class="auth-kart">
+<h1>Giriş Yap</h1>
+<p class="auth-alt">Panelinize erişmek için e-posta ve şifrenizi girin.</p>
+
+<form method="post" class="form-basic">
+    <div asp-validation-summary="ModelOnly" class="form-hata"></div>
+
+    <label>
+        E-posta
+        <input asp-for="Girdi.Email" type="email" />
+    </label>
+
+    <label>
+        Şifre
+        <input asp-for="Girdi.Sifre" type="password" />
+    </label>
+
+    <button type="submit" class="btn-birincil">Giriş Yap</button>
+</form>
+
+<p class="auth-alt-link">Hesabın yok mu? <a asp-page="Kayit">Hemen oluştur</a></p>
+</div>
+</div>

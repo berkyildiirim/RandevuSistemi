@@ -1,0 +1,33 @@
+@page
+@model RandevuSistemi.Pages.Klinik.ProfilModel
+@{
+    ViewData["Title"] = "Klinik Profili";
+}
+
+<h1>Klinik Profili</h1>
+<p><a asp-page="Panel">← Panele dön</a></p>
+<p>Buradaki bilgiler hastaların randevu alma sayfasında görünür.</p>
+
+@if (Model.KaydedildiMi)
+{
+    <p class="bildirim-basari">Bilgiler kaydedildi. ✅</p>
+}
+
+<form method="post" class="form-basic">
+    <label>
+        Telefon
+        <input asp-for="Girdi.Telefon" placeholder="örn. 0312 123 45 67" />
+        <span asp-validation-for="Girdi.Telefon" class="alan-hata"></span>
+    </label>
+    <label>
+        Adres
+        <input asp-for="Girdi.Adres" placeholder="örn. Çankaya, Ankara" />
+        <span asp-validation-for="Girdi.Adres" class="alan-hata"></span>
+    </label>
+    <label>
+        Kısa açıklama
+        <textarea asp-for="Girdi.Aciklama" rows="3" placeholder="Kliniğin hakkında kısa bir tanıtım yazısı..."></textarea>
+        <span asp-validation-for="Girdi.Aciklama" class="alan-hata"></span>
+    </label>
+    <button type="submit" class="btn-birincil">Kaydet</button>
+</form>

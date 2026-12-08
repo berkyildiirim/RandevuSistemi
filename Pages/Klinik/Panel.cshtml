@@ -1,0 +1,66 @@
+@page
+@model RandevuSistemi.Pages.Klinik.PanelModel
+@{
+    ViewData["Title"] = "Klinik Paneli";
+}
+
+<h1>Hoş geldin, @Model.KlinikAdi 👋</h1>
+
+<p>Buradan kliniğinin çalışma saatlerini, hizmetlerini ve randevularını yönetebileceksin.</p>
+
+<div class="ozet-kutular">
+    <div class="ozet-kutu">
+        <span class="ozet-sayi">@Model.BugunkuRandevuSayisi</span>
+        <span class="ozet-etiket">Bugünkü randevu</span>
+    </div>
+    <div class="ozet-kutu">
+        <span class="ozet-sayi">@Model.YaklasanRandevuSayisi</span>
+        <span class="ozet-etiket">Yaklaşan randevu (toplam)</span>
+    </div>
+</div>
+
+<div class="panel-kart-izgara">
+    <a asp-page="Profil" class="panel-kart">
+        <span class="panel-kart-ikon">🏥</span>
+        <span class="panel-kart-baslik">Klinik Profili</span>
+        <span class="panel-kart-alt">Telefon, adres, açıklama</span>
+    </a>
+    <a asp-page="Hizmetler" class="panel-kart">
+        <span class="panel-kart-ikon">💉</span>
+        <span class="panel-kart-baslik">Hizmetler</span>
+        <span class="panel-kart-alt">Sunduğun hizmetler ve süreleri</span>
+    </a>
+    <a asp-page="CalismaSaatleri" class="panel-kart">
+        <span class="panel-kart-ikon">🕒</span>
+        <span class="panel-kart-baslik">Çalışma Saatleri</span>
+        <span class="panel-kart-alt">Gün, saat ve mola</span>
+    </a>
+    <a asp-page="Randevular" class="panel-kart">
+        <span class="panel-kart-ikon">📋</span>
+        <span class="panel-kart-baslik">Randevular</span>
+        <span class="panel-kart-alt">Listele, filtrele, dışa aktar</span>
+    </a>
+    <a asp-page="/Randevu/Al" asp-route-id="@Model.KlinikId" target="_blank" class="panel-kart">
+        <span class="panel-kart-ikon">🔗</span>
+        <span class="panel-kart-baslik">Randevu Sayfam</span>
+        <span class="panel-kart-alt">Hastaların göreceği sayfa</span>
+    </a>
+</div>
+
+<div class="panel-bolum">
+    <h2 class="alt-baslik">Herkese açık randevu linkin</h2>
+    <p>Hastaların randevu alabileceği link — Instagram biyona, WhatsApp'a ya da Google İşletme profiline koyabilirsin:</p>
+    <code class="link-kutu">@(Request.Scheme)://@(Request.Host)/Randevu/Al/@Model.KlinikId</code>
+</div>
+
+<div class="panel-bolum">
+    <h2 class="alt-baslik">Web sitene "Randevu Al" butonu ekle</h2>
+    <p>Aşağıdaki kodu kendi web sitenin HTML'ine (örn. <code>&lt;/body&gt;</code> etiketinden hemen önce) yapıştır — sağ altta otomatik olarak bir randevu butonu çıkar:</p>
+    <pre class="kod-kutu"><code>&lt;script src="@(Request.Scheme)://@(Request.Host)/widget.js" data-klinik-id="@Model.KlinikId"&gt;&lt;/script&gt;</code></pre>
+    <p class="yardim-notu">
+        Bu kodu web sitene nasıl ekleyeceğini bilmiyorsan ya da web siteni yapan kişiye iletmemiz
+        gerekiyorsa, bize ulaş, biz hallederiz:
+        <a href="mailto:berkydev@gmail.com">berkydev@gmail.com</a> ·
+        <a href="https://wa.me/905356897619" target="_blank" rel="noopener">WhatsApp'tan yaz</a>
+    </p>
+</div>

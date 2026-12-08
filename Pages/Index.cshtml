@@ -1,0 +1,75 @@
+@page
+@model RandevuSistemi.Pages.IndexModel
+@{
+    ViewData["Title"] = "Randevu Sistemi";
+}
+
+<section class="anasayfa-hero tam-genislik">
+    <div class="anasayfa-hero-ic">
+        <div class="anasayfa-ikon" aria-hidden="true">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="4.5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M3 9.5H21" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M8 2.5V6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M16 2.5V6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M8.5 13L10.5 15L15 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+        <h1>Kliniğin için online randevu sistemi</h1>
+        <p class="anasayfa-alt">
+            Hastaların Instagram biyonda, WhatsApp'ta ya da Google İşletme profilinde paylaşabileceğin
+            tek bir linkle 7/24 kendi kendine randevu almasını sağla — telefonla uğraşmak yok,
+            web sitesi şart değil.
+        </p>
+        <div class="anasayfa-cta">
+            <a asp-page="/Klinik/Kayit" class="btn-birincil">Ücretsiz Başla</a>
+            <a asp-page="/Klinik/Giris" class="btn-ikincil btn-ikincil-koyu">Giriş Yap</a>
+        </div>
+    </div>
+</section>
+
+<section class="anasayfa-adimlar">
+    <h2 class="anasayfa-bolum-baslik">Nasıl çalışır</h2>
+    <div class="adim-liste">
+        <div class="adim-kutu">
+            <span class="adim-no">1</span>
+            <h3>Linkini paylaş</h3>
+            <p>Sana özel randevu linkini Instagram, WhatsApp veya Google İşletme profiline koy.</p>
+        </div>
+        <div class="adim-kutu">
+            <span class="adim-no">2</span>
+            <h3>Hasta randevu alır</h3>
+            <p>Hasta uygun saati görüp kendi kendine randevu alır, sen aramak zorunda kalmazsın.</p>
+        </div>
+        <div class="adim-kutu">
+            <span class="adim-no">3</span>
+            <h3>Panelden yönetirsin</h3>
+            <p>Tüm randevuları tek bir panelden görür, tamamlar, iptal eder ya da dışa aktarırsın.</p>
+        </div>
+    </div>
+</section>
+
+<section class="anasayfa-ozellikler">
+    <div class="ozellik-kutu">
+        <div class="ozellik-ikon">🔗</div>
+        <h3>Tek link, her yerde paylaş</h3>
+        <p>Çalışma saatlerine ve mevcut randevulara göre uygun saatleri gösteren, hastaların kendi kendine randevu aldığı bir link.</p>
+    </div>
+    <div class="ozellik-kutu">
+        <div class="ozellik-ikon">🧩</div>
+        <h3>Web siten varsa, bonus</h3>
+        <p>Tek satır bir kodla kendi web sitene "Randevu Al" butonu ekleyebilirsin, hastalar siteden ayrılmadan randevu alır.</p>
+    </div>
+    <div class="ozellik-kutu">
+        <div class="ozellik-ikon">📋</div>
+        <h3>Tek panelden yönet</h3>
+        <p>Hizmetlerini, çalışma saatlerini (mola dahil) ve randevularını tek bir panelden yönetir, CSV olarak dışa aktarabilirsin.</p>
+    </div>
+</section>
+
+<section class="anasayfa-kapanis tam-genislik">
+    <div class="anasayfa-kapanis-ic">
+        <h2>Birkaç dakikada kurulum yapıp ilk randevunu alabilirsin</h2>
+        <a asp-page="/Klinik/Kayit" class="btn-birincil">Ücretsiz Başla</a>
+    </div>
+</section>

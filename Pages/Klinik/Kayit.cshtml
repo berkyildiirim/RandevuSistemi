@@ -1,0 +1,48 @@
+@page
+@model RandevuSistemi.Pages.Klinik.KayitModel
+@{
+    ViewData["Title"] = "Klinik Kaydı";
+}
+
+<div class="auth-sayfa">
+<div class="auth-kart">
+<h1>Klinik Hesabı Oluştur</h1>
+<p class="auth-alt">Birkaç dakikada kurulumu tamamla, ilk randevunu almaya başla.</p>
+
+<form method="post" class="form-basic">
+    <div asp-validation-summary="ModelOnly" class="form-hata"></div>
+
+    <label>
+        Klinik / işletme adı
+        <input asp-for="Girdi.Ad" />
+        <span asp-validation-for="Girdi.Ad" class="alan-hata"></span>
+    </label>
+
+    <label>
+        E-posta
+        <input asp-for="Girdi.Email" type="email" />
+        <span asp-validation-for="Girdi.Email" class="alan-hata"></span>
+    </label>
+
+    <label>
+        Şifre
+        <input asp-for="Girdi.Sifre" type="password" />
+        <span asp-validation-for="Girdi.Sifre" class="alan-hata"></span>
+    </label>
+
+    <label>
+        Telefon (opsiyonel)
+        <input asp-for="Girdi.Telefon" />
+    </label>
+
+    <label>
+        Adres (opsiyonel)
+        <input asp-for="Girdi.Adres" />
+    </label>
+
+    <button type="submit" class="btn-birincil">Hesap Oluştur</button>
+</form>
+
+<p class="auth-alt-link">Zaten hesabın var mı? <a asp-page="Giris">Giriş yap</a></p>
+</div>
+</div>
